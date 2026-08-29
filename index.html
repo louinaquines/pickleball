@@ -1,0 +1,821 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Rally — Pickleball</title>
+    <style>
+        body {
+            margin: 0;
+            background: #fff;
+            color: #062f29;
+            font: 15px Arial, sans-serif;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .wrap {
+            width: min(1160px, calc(100% - 40px));
+            margin: auto
+        }
+
+        .ey {
+            font: 11px monospace;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: #08734d
+        }
+
+        h1,
+        h2 {
+            letter-spacing: -.08em;
+            line-height: .9;
+            margin: 18px 0 28px
+        }
+
+        h1 {
+            font-size: clamp(58px, 10vw, 128px)
+        }
+
+        h2 {
+            font-size: clamp(45px, 7vw, 82px)
+        }
+
+        h3 {
+            font-size: 26px
+        }
+
+        .sub {
+            color: #70827e;
+            line-height: 1.7;
+            max-width: 480px
+        }
+
+        .btn {
+            display: inline-block;
+            border: 1px solid #062f29;
+            border-radius: 99px;
+            padding: 15px 22px;
+            font-weight: bold;
+            font-size: 13px
+        }
+
+        .primary {
+            background: #fff;
+
+        }
+
+        .dark {
+            background: #062f29;
+            color: #fff
+        }
+
+        header {
+            padding: 25px 0;
+            display: flex;
+            justify-content: space-between;
+            background: radial-gradient(circle at 50% 20%, #dff8d6, #f3f7f1 50%);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.1em
+        }
+
+        .logo span {
+            color: #08734d
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 0 110px;
+            min-height: 780px;
+            background: radial-gradient(circle at 50% 20%, #dff8d6, #f3f7f1 50%)
+        }
+
+        .hero .sub {
+            margin: auto auto 28px
+        }
+
+        .live {
+            display: inline-block;
+            background: #fff;
+            border-radius: 99px;
+            padding: 10px 15px;
+            font: 11px monospace
+        }
+
+        .show {
+            height: 320px;
+            margin: 38px auto 0;
+            border: 10px solid white;
+            border-radius: 25px;
+            max-width: 920px;
+            background: url('assets/pb1.jpg') center/cover;
+            box-shadow: 0 25px 60px #062f2930
+        }
+
+        .section {
+            padding: 120px 0
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 70px
+        }
+
+        .carousel {
+            background: white;
+            border-radius: 24px;
+            padding: 12px;
+            box-shadow: 0 20px 50px #062f2920;
+            min-height: 320px;
+            position: relative
+        }
+
+        .slide {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            padding: 22px;
+            position: absolute;
+            inset: 12px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity .7s ease, visibility .7s ease
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto
+        }
+
+        .slide img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 15px
+        }
+
+        .slide p {
+            color: #70827e;
+            line-height: 1.7
+        }
+
+        .pricing {
+            background: #e2f6ff
+        }
+
+        .phead {
+            display: flex;
+            justify-content: space-between;
+            align-items: end
+        }
+
+        .toggle {
+            background: #fff;
+            padding: 4px;
+            border-radius: 30px
+        }
+
+        .toggle button {
+            border: 0;
+            background: transparent;
+            border-radius: 20px;
+            padding: 10px 14px
+        }
+
+        .toggle .on {
+            background: #062f29;
+            color: white
+        }
+
+        .cards,
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px
+        }
+
+        .card,
+        .feature {
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid #c7d9d5;
+            background: #ffffffaa;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .card.hot {
+            background: #062f29;
+            color: white;
+            transform: translateY(-12px)
+        }
+
+        .price {
+            font-size: 45px;
+            font-weight: 800;
+            letter-spacing: -.08em;
+            margin: 20px 0
+        }
+
+        .price small {
+            font-size: 13px;
+            color: #70827e;
+            letter-spacing: 0
+        }
+
+        .feature {
+            min-height: 240px;
+            background: #e7eee8
+        }
+
+        .feature:nth-child(2) {
+            background: #08734d;
+            color: white;
+            transform: rotate(-2deg)
+        }
+
+        .feature p {
+            color: #70827e;
+            line-height: 1.7
+        }
+
+        .feature:nth-child(2) p {
+            color: #d8eee4
+        }
+
+        .love {
+            background: #062f29;
+            color: white;
+            overflow: hidden
+        }
+
+        .love .ey {
+            color: #c9ff38
+        }
+
+        .marquee-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            max-width: 1160px;
+            height: 520px;
+            margin: 0 auto;
+            overflow: hidden;
+            mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent)
+        }
+
+        .marquee-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: max-content;
+            animation: marquee-up 24s linear infinite
+        }
+
+        .marquee-column:nth-child(2) { animation-direction: reverse; animation-duration: 28s }
+        .marquee-column:nth-child(3) { animation-duration: 21s }
+
+        .quote {
+            min-height: 180px;
+            padding: 22px;
+            border: 1px solid #ffffff30;
+            border-radius: 16px;
+            background: #ffffff0d;
+            line-height: 1.6;
+            backdrop-filter: blur(14px);
+            flex-shrink: 0
+        }
+
+        .quote-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px }
+        .quote-avatar { width: 38px; height: 38px; border-radius: 50%; background: #c9ff38; color: #062f29; padding: 7px }
+        .quote-name { margin: 0; font-size: 13px; font-weight: bold }
+        .quote-location { display: block; color: #9eb8b1; font: 10px monospace; margin-top: 3px }
+
+        .quote small {
+            color: #9eb8b1;
+            font: 11px monospace
+        }
+
+        @keyframes marquee-up { from { transform: translateY(0) } to { transform: translateY(-50%) } }
+
+        .contactbox {
+            height: clamp(340px, 42vw, 520px);
+            border-radius: 25px;
+            background: url('assets/pb5.jpg') center/cover;
+            position: relative
+        }
+
+        .contactcard {
+            position: absolute;
+            left: 30px;
+            bottom: 30px;
+            padding: 25px;
+            border-radius: 17px;
+            background: #f3f7f1dd;
+            backdrop-filter: blur(15px);
+            width: 390px
+        }
+
+        .contactcard p {
+            color: #70827e;
+            line-height: 1.8
+        }
+
+        footer {
+            background: #062f29;
+            color: white;
+            text-align: center;
+            padding: 85px 0 125px
+        }
+
+        footer p {
+            color: #a6bcb7
+        }
+
+        .social {
+            display: flex;
+            justify-content: center;
+            gap: 10px
+        }
+
+        .social a {
+            border: 1px solid #ffffff40;
+            border-radius: 50%;
+            padding: 12px
+        }
+
+        .nav {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #062f29 0%, #08734d 58%, #07547a 100%);
+            backdrop-filter: blur(15px);
+            padding: 7px;
+            border-radius: 99px;
+            z-index: 3;
+            white-space: nowrap
+        }
+
+        .nav a {
+            color: #d7ebe4;
+            padding: 10px 14px;
+            font-size: 11px;
+            display: inline-block
+        }
+
+        .nav a:hover {
+            background: #c9ff38;
+            color: #062f29;
+            border-radius: 99px
+        }
+
+        @media(max-width:700px) {
+            .wrap {
+                width: calc(100% - 28px)
+            }
+
+            .toplink {
+                display: none
+            }
+
+            .section {
+                padding: 80px 0
+            }
+
+            .split,
+            .cards,
+            .features {
+                grid-template-columns: 1fr
+            }
+
+            .slide.active {
+                grid-template-columns: 1fr
+            }
+
+            .slide img {
+                height: 210px
+            }
+
+            .card.hot {
+                transform: none
+            }
+
+            .phead {
+                display: block
+            }
+
+            .toggle {
+                display: inline-block;
+                margin-bottom: 25px
+            }
+
+            .contactcard {
+                left: 15px;
+                bottom: 15px;
+                width: calc(100% - 30px)
+            }
+
+            .show {
+                height: 220px;
+                border-width: 6px
+            }
+            .marquee-grid { grid-template-columns: repeat(3, 82vw); height: 450px; overflow-x: auto; overflow-y: hidden; margin-left: 14px; mask-image: none }
+            .marquee-column { animation-duration: 22s }
+
+            .nav a {
+                padding: 9px 9px;
+                font-size: 10px
+            }
+        }
+        /* Motion layer: inspired by the supplied TextEffect, Tilt and ProgressiveBlur examples. */
+        .reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.8,.2,1); }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        .hero h1 span { display: inline-block; animation: hero-word .8s .55s both cubic-bezier(.2,.8,.2,1); }
+        .hero h1 { animation: hero-title .8s .15s both cubic-bezier(.2,.8,.2,1); }
+        .hero .live, .hero .sub, .hero .btn { animation: fade-up .7s .35s both ease-out; }
+        .show { transition: transform .5s ease, box-shadow .5s ease; transform-style: preserve-3d; }
+        .show:hover { transform: perspective(900px) rotateX(2deg) rotateY(-2deg) scale(1.015); box-shadow: 0 32px 70px #062f2940; }
+        .card, .feature, .quote { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+        .card:hover, .feature:hover { transform: translateY(-8px); box-shadow: 0 22px 45px #062f2920; border-color: #08734d80; }
+        .card.hot:hover { transform: translateY(-20px); }
+        .feature:nth-child(2):hover { transform: translateY(-8px) rotate(-2deg); }
+        .quote:hover { transform: translateY(-6px); background: #ffffff18; }
+        .btn { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px #062f2925; }
+        .btn:active, .circle:active { transform: scale(.96); }
+        .btn:hover { background: #062f29; color: #c9ff38; border-color: #062f29; }
+        .btn.primary:hover { background: #fff; color: #062f29; border-color: #fff; }
+        .card:hover, .feature:hover { background: #062f29; color: #fff; }
+        .card:hover .ey, .feature:hover .ey { color: #c9ff38; }
+        .card:hover .sub, .feature:hover p { color: #d8eee4; }
+        .card.hot, .feature:nth-child(2) { background: #ffffffaa; color: #062f29; }
+        .feature:nth-child(2) { transform: none; }
+        .card.hot .sub, .feature:nth-child(2) p { color: #70827e; }
+        .card.hot:hover, .feature:nth-child(2):hover { background: #062f29; color: #fff; }
+        .card.hot:hover .sub, .feature:nth-child(2):hover p { color: #d8eee4; }
+        .card.hot:hover { transform: translateY(-8px); }
+        .feature:nth-child(2):hover { transform: translateY(-8px); }
+        .show { height: 420px; }
+        .nav { padding: 10px; box-shadow: 0 14px 34px #062f2955; }
+        .nav a { padding: 14px 18px; font-size: 13px; }
+        .booking-overlay { position: fixed; inset: 0; z-index: 10; display: none; place-items: center; padding: 20px; background: #062f29b8; backdrop-filter: blur(10px); }
+        .booking-overlay.open { display: grid; animation: fade-up .3s ease both; }
+        .booking-panel { width: min(620px, calc(100vw - 32px)); min-width: 0; max-height: min(720px, 90vh); overflow-x: hidden; overflow-y: auto; padding: 30px; border-radius: 24px; background: #f3f7f1; box-shadow: 0 30px 90px #062f2966; }
+        .booking-head { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+        .booking-close { border: 0; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; background: #dff5ff; color: #062f29; font-size: 20px; }
+        .court-summary { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0; }
+        .status { padding: 9px 12px; border-radius: 99px; font: 11px monospace; background: #fff; }
+        .status.available { color: #08734d; border: 1px solid #08734d55; }
+        .status.reserved { color: #bd4b47; border: 1px solid #bd4b4755; }
+        .court-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; }
+        .court { border: 1px solid #b6cbc3; background: #fff; border-radius: 14px; padding: 18px 8px; cursor: pointer; color: #062f29; }
+        .court:hover, .court.selected { background: #062f29; color: #c9ff38; border-color: #062f29; transform: translateY(-3px); }
+        .court.reserved { background: #dfe7e2; color: #859690; cursor: not-allowed; }
+        .booking-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 22px; }
+        .booking-form label { display: grid; gap: 7px; font-size: 12px; font-weight: bold; }
+        .booking-form label, .booking-form input, .booking-form select { min-width: 0; }
+        .booking-form input, .booking-form select { width: 100%; max-width: 100%; border: 1px solid #b6cbc3; border-radius: 10px; padding: 12px; background: #fff; color: #062f29; }
+        .booking-form .btn { grid-column: 1 / -1; }
+        .booking-form > * { min-width: 0; }
+        .card:hover .btn { background: #c9ff38; color: #062f29; border-color: #c9ff38; }
+        .card:hover .btn:hover { background: #fff; color: #062f29; border-color: #fff; }
+        .nav { background: linear-gradient(135deg, #062f29 0%, #08734d 58%, #07547a 100%); }
+        .feature { background: #ffffffaa; }
+        @media (min-width: 701px) and (max-width: 1024px) {
+            .love { padding: 72px 0; }
+            .marquee-grid { height: 360px; gap: 12px; }
+            .quote { min-height: 150px; padding: 17px; font-size: 13px; }
+            .quote-avatar { width: 32px; height: 32px; }
+            .nav { width: min(560px, calc(100% - 28px)); display: flex; justify-content: space-between; }
+            .nav a { padding: 12px 10px; font-size: 11px; }
+        }
+        @media (max-width: 700px) {
+            .show { height: 270px; margin-top: 30px; }
+            .marquee-grid { grid-template-columns: repeat(3, 76vw); height: 330px; gap: 10px; }
+            .love { padding: 62px 0; }
+            .love h2 { font-size: 52px; margin-bottom: 22px; }
+            .quote { min-height: 138px; padding: 14px; font-size: 12px; }
+            .quote-head { gap: 8px; margin-bottom: 11px; }
+            .quote-avatar { width: 30px; height: 30px; }
+            .nav { width: calc(100% - 18px); display: flex; justify-content: space-between; }
+            .nav a { padding: 11px 7px; font-size: 10px; }
+            .booking-overlay { padding: 12px; align-items: end; }
+            .booking-panel { width: calc(100vw - 24px); padding: 22px 18px 26px; border-radius: 22px 22px 0 0; max-height: 94vh; }
+            .booking-panel h2 { font-size: 47px; }
+            .court-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+            .booking-form { grid-template-columns: 1fr; }
+        }
+        .slide img { transition: transform .6s ease, filter .6s ease; }
+        .slide:hover img { transform: scale(1.035); filter: saturate(1.12); }
+        @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes hero-title { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes hero-word { from { opacity: 0; transform: rotateX(90deg) translateY(10px); } to { opacity: 1; transform: rotateX(0) translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+        @media (min-width: 701px) and (max-width: 1024px) {
+            .wrap { width: min(900px, calc(100% - 48px)); }
+            .section { padding: 96px 0; }
+            .split { grid-template-columns: 1fr 1.25fr; gap: 34px; }
+            .show { height: 340px; }
+            .booking-panel { width: min(680px, calc(100% - 48px)); }
+            .carousel { min-height: 340px; }
+        }
+        @media (max-width: 700px) {
+            .show { height: 270px; margin-top: 30px; }
+            .hero { padding-top: 45px; min-height: auto; }
+            .booking-overlay { padding: 12px; align-items: end; }
+            .booking-panel { padding: 22px 18px 26px; border-radius: 22px 22px 0 0; max-height: 94vh; }
+            .booking-panel h2 { font-size: 47px; }
+            .carousel { min-height: 470px; }
+            .booking-head { gap: 10px; }
+            .court-grid { grid-template-columns: repeat(3, 1fr); }
+            .court { padding: 14px 5px; font-size: 12px; }
+            .booking-form { grid-template-columns: 1fr; }
+            .booking-form .btn { min-height: 50px; }
+            .nav { width: calc(100% - 18px); display: flex; justify-content: space-between; }
+            .nav a { padding: 11px 7px; font-size: 10px; }
+            .contactbox { height: 390px; background-position: center center; }
+            .contactcard { max-width: calc(100% - 30px); padding: 20px; }
+        }
+        @media (min-width: 701px) and (max-width: 900px) {
+            .cards { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+            .card.hot { transform: none; }
+            .nav { width: calc(100% - 28px); max-width: 560px; }
+            .nav a { padding-inline: 10px; }
+        }
+        @media (min-width: 701px) and (max-width: 1024px) {
+            .nav { width: max-content; max-width: calc(100% - 32px); padding: 6px; }
+            .nav a { padding: 9px 10px; font-size: 10px; }
+        }
+        @media (max-width: 700px) {
+            .nav { width: max-content; max-width: calc(100% - 28px); padding: 5px; }
+            .nav a { padding: 8px 7px; font-size: 9px; }
+        }
+        header.wrap {
+            width: 100%;
+            max-width: none;
+            padding: 25px max(20px, calc((100% - 1160px) / 2));
+            background: radial-gradient(circle at 50% 20%, #dff8d6, #f3f7f1 50%);
+        }
+        @media (max-width: 700px) {
+            header.wrap { padding: 20px 14px; }
+        }
+        /* Keep the booking dialog compact and prevent form fields from ever colliding. */
+        .booking-panel { width: min(520px, calc(100vw - 32px)); box-sizing: border-box; }
+        .booking-panel { overflow: hidden; }
+        .booking-overlay { overflow: hidden; }
+        .booking-overlay { align-items: center; }
+        .booking-panel h2 { font-size: clamp(2.65rem, 6vw, 4.2rem); line-height: .92; }
+        .booking-form { grid-template-columns: minmax(0, 1fr); }
+        .booking-form .btn { min-height: 50px; }
+        .court-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 560px) {
+            .booking-overlay { align-items: center; }
+            .booking-panel { width: calc(100vw - 24px); max-height: calc(100vh - 24px); padding: 16px 14px 18px; }
+            .booking-panel h2 { font-size: clamp(2rem, 9vw, 2.8rem); margin: 10px 0 16px; }
+            .booking-panel .sub { font-size: 12px; line-height: 1.45; }
+            .booking-head { gap: 8px; }
+            .booking-close { width: 34px; height: 34px; font-size: 17px; }
+            .court-summary { gap: 6px; margin: 12px 0; }
+            .status { padding: 7px 9px; font-size: 9px; }
+            .court-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .court { padding: 10px 5px; font-size: 11px; }
+            .booking-form { gap: 7px; margin-top: 12px; }
+            .booking-form label { gap: 4px; font-size: 10px; }
+            .booking-form input, .booking-form select { padding: 9px; font-size: 12px; }
+            .booking-form .btn { min-height: 42px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="wrap">
+        <a class="logo" href="#top">ra<span>ll</span>y<span>.</span>
+        </a>
+        <a class="toplink" href="#contact">Need a court? <u>Let's play →</u>
+        </a>
+    </header>
+    <main id="top">
+        <section class="hero">
+            <div class="wrap">
+                <h1>Play your<br>
+                    <span style="color:#08734d">best game.</span>
+                </h1>
+                <p class="sub">Beautiful courts, flexible time slots, and a community that keeps the rally going. Your
+                    next game is closer than you think.</p>
+                <a class="btn dark" href="#pricing">Find a court ↗</a>
+                <div class="show">
+                </div>
+            </div>
+        </section>
+        <section class="section wrap split reveal" id="how">
+            <div class="reveal">
+                <div class="ey">01 / How it works</div>
+                <h2>From couch<br>to court.</h2>
+                <p class="sub">No calls. No complicated memberships. Just pick a place, choose a time, and show up ready
+                    to play.</p>
+                <br>
+                <a class="btn primary" href="#pricing">Book a court</a> <a class="btn" href="#features">Why Rally?</a>
+            </div>
+            <div class="carousel reveal tilt-target">
+                <div class="slide active">
+                    <img src="assets/pb2.jpg">
+                    <div>
+                        <span class="ey">01 / 04</span>
+                        <h3>Browse nearby</h3>
+                        <p>See open courts around you with real-time availability and photos.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/pb3.jpg">
+                    <div>
+                        <span class="ey">02 / 04</span>
+                        <h3>Pick your time</h3>
+                        <p>Morning match or late-night rally? Find a slot that fits your rhythm.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/pb4.jpg">
+                    <div>
+                        <span class="ey">03 / 04</span>
+                        <h3>Lock it in</h3>
+                        <p>Confirm your booking instantly and invite your crew.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="assets/pb6.avif">
+                    <div>
+                        <span class="ey">04 / 04</span>
+                        <h3>Just play</h3>
+                        <p>Walk in, warm up, and let the game do the rest.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section pricing reveal" id="pricing">
+            <div class="wrap">
+                <div class="phead">
+                    <div>
+                        <div class="ey">02 / Simple pricing</div>
+                        <h2>More play.<br>Less math.</h2>
+                    </div>
+                </div>
+                <div class="cards">
+                    <div class="card reveal tilt-target">
+                        <div class="ey">Quick rally</div>
+                        <div class="price">₱200 <small>/ 1 hour</small>
+                        </div>
+                        <p class="sub">Perfect for a focused game or a quick after-work session.</p>
+                        <a class="btn" style="margin-top:auto" href="#contact">Book 1 hour</a>
+                    </div>
+                    <div class="card hot reveal tilt-target">
+                        <div class="ey">Best value</div>
+                        <div class="price">₱500 <small>/ 3 hours</small>
+                        </div>
+                        <p class="sub">The sweet spot for a full session with friends and a few rematches.</p>
+                        <a class="btn primary" style="margin-top:auto" href="#contact">Book 3 hours</a>
+                    </div>
+                    <div class="card reveal tilt-target">
+                        <div class="ey">Full session</div>
+                        <div class="price">₱700 <small>/ 5 hours</small>
+                        </div>
+                        <p class="sub">Bring the whole crew and make a proper day of it on the court.</p>
+                        <a class="btn" style="margin-top:auto" href="#contact">Book 5 hours</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section wrap reveal" id="features">
+            <div class="ey">03 / Why Rally</div>
+            <h2>Built around<br>your game.</h2>
+            <div class="features">
+                <div class="feature reveal tilt-target">
+                    <div class="ey">01</div>
+                    <h3>Always close</h3>
+                    <p>Find quality courts in your neighborhood, so more of your day goes to playing.</p>
+                </div>
+                <div class="feature reveal tilt-target">
+                    <div class="ey">02</div>
+                    <h3>Easy by design</h3>
+                    <p>Book in seconds, manage your schedule simply, and focus on the next point.</p>
+                </div>
+                <div class="feature reveal tilt-target">
+                    <div class="ey">03</div>
+                    <h3>Better together</h3>
+                    <p>Meet your new favorite playing partners and keep the community moving.</p>
+                </div>
+            </div>
+        </section>
+        <section class="section love reveal">
+            <div class="wrap">
+                <div class="ey">04 / Wall of love</div>
+                <h2>Good games<br>travel fast.</h2>
+            </div>
+            <div class="marquee-grid" aria-label="Testimonials from Rally players">
+                <div class="marquee-column">
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Maria Santos</p><span class="quote-location">Mandaue City</span></div></div><p>“Booking a court is now the easiest part of our weekend.”</p></article>
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Janelle Cruz</p><span class="quote-location">Cebu City</span></div></div><p>“The courts are clean, bright, and the vibe is always welcoming.”</p></article>
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Paolo Reyes</p><span class="quote-location">Lapu-Lapu City</span></div></div><p>“I found new playing partners in one week. Rally made it effortless.”</p></article>
+                </div>
+                <div class="marquee-column">
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Bea Villanueva</p><span class="quote-location">Cebu City</span></div></div><p>“A five-hour session sounds ambitious until you are having this much fun.”</p></article>
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Carlo Dela Cruz</p><span class="quote-location">Consolacion</span></div></div><p>“The quick booking flow means more time playing and less time messaging.”</p></article>
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Liza Garcia</p><span class="quote-location">Talisay City</span></div></div><p>“Rally is exactly what our friend group needed for a regular game night.”</p></article>
+                </div>
+                <div class="marquee-column">
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Nico Ramirez</p><span class="quote-location">Mandaue City</span></div></div><p>“No more guessing which courts are free. I can see everything at a glance.”</p></article>
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Ana Bautista</p><span class="quote-location">Banilad</span></div></div><p>“I bring my siblings, cousins, and neighbors now. Everyone is hooked.”</p></article>
+                    <article class="quote"><div class="quote-head"><svg class="quote-avatar" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c.8-4 3.4-6 8-6s7.2 2 8 6" fill="currentColor"/></svg><div><p class="quote-name">Ramon Flores</p><span class="quote-location">Cebu City</span></div></div><p>“Friendly people, smooth reservations, and a great workout every time.”</p></article>
+                </div>
+            </div>
+        </section>
+        <section class="section wrap reveal" id="contact">
+            <div class="ey">05 / Come say hi</div>
+            <h2>Your court<br>is calling.</h2>
+            <div class="contactbox tilt-target">
+                <div class="contactcard">
+                    <h3>Rally Northside</h3>
+                    <p>Mandaue City, Cebu, Philippines<br>
+                        <br>hello@rally.play · (032) 555-0142<br>Mon–Sun · 6:00 AM — 11:00 PM
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div class="logo">ra<span>ll</span>y<span>.</span>
+            </div>
+            <h2>See you<br>on the court.</h2>
+            <p>Good players. Great courts. One more game.</p>
+            <div class="social">
+                <a href="#">ig</a>
+                <a href="#">𝕏</a>
+                <a href="#">in</a>
+            </div>
+        </div>
+    </footer>
+    <nav class="nav">
+        <a href="#top">⌂ Home</a>
+        <a href="#how">▣ How it works</a>
+        <a href="#pricing">₱ Pricing</a>
+        <a href="#contact">＋ Contact</a>
+    </nav>
+    <div class="booking-overlay" id="bookingOverlay" aria-hidden="true">
+        <div class="booking-panel" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+            <div class="booking-head"><div><div class="ey">Book your court</div><h2 id="bookingTitle">Pick a court.<br>Start a rally.</h2></div><button class="booking-close" id="closeBooking" aria-label="Close booking">×</button></div>
+            <p class="sub">Mandaue City, Cebu, Philippines · Choose from the courts below.</p>
+            <div class="court-summary"><span class="status available">● 3 available</span><span class="status reserved">● 2 reserved</span><span class="status">5 courts total</span></div>
+            <div class="court-grid"><button class="court">Court 01</button><button class="court">Court 02</button><button class="court">Court 03</button><button class="court reserved" disabled>Court 04<br>Reserved</button><button class="court reserved" disabled>Court 05<br>Reserved</button></div>
+            <div class="booking-form"><label>Date<input type="date"></label><label>Time<input type="time"></label><label>Duration<select><option>1 hour — ₱200</option><option>3 hours — ₱500</option><option>5 hours — ₱700</option></select></label><label>Your name<input type="text" placeholder="Name"></label><button class="btn primary" id="confirmBooking" type="button">Continue booking ↗</button></div>
+        </div>
+    </div>
+    <script>
+        const slides = [...document.querySelectorAll('.slide')];
+        let currentSlide = 0;
+        function showSlide(index) { currentSlide = (index + slides.length) % slides.length; slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide)); }
+        window.setInterval(() => showSlide(currentSlide + 1), 4200);
+
+        const bookingOverlay = document.getElementById('bookingOverlay');
+        const openBooking = () => { bookingOverlay.classList.add('open'); bookingOverlay.setAttribute('aria-hidden', 'false'); };
+        const closeBooking = () => { bookingOverlay.classList.remove('open'); bookingOverlay.setAttribute('aria-hidden', 'true'); };
+        document.querySelectorAll('a[href="#pricing"], a[href="#contact"]').forEach((link) => {
+            if (link.classList.contains('btn') || link.classList.contains('toplink')) link.addEventListener('click', (event) => { event.preventDefault(); openBooking(); });
+        });
+        document.getElementById('closeBooking').onclick = closeBooking;
+        bookingOverlay.addEventListener('click', (event) => { if (event.target === bookingOverlay) closeBooking(); });
+        document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeBooking(); });
+        document.querySelectorAll('.court:not(.reserved)').forEach((court) => court.onclick = () => { document.querySelectorAll('.court').forEach((item) => item.classList.remove('selected')); court.classList.add('selected'); });
+        document.getElementById('confirmBooking').onclick = () => { document.getElementById('confirmBooking').textContent = 'Request received ✓'; };
+
+        const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
+        }), { threshold: 0.14 });
+        document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+        document.querySelectorAll('.tilt-target').forEach((element) => {
+            element.addEventListener('pointermove', (event) => {
+                const box = element.getBoundingClientRect();
+                const x = (event.clientX - box.left) / box.width - .5;
+                const y = (event.clientY - box.top) / box.height - .5;
+                element.style.transform = `perspective(900px) rotateX(${y * -5}deg) rotateY(${x * 5}deg) translateY(-5px)`;
+            });
+            element.addEventListener('pointerleave', () => { element.style.transform = ''; });
+        });
+    </script>
+</body>
+
+</html>
